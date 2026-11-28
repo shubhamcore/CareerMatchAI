@@ -23,9 +23,9 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements-test.txt
       - run: python -m pip install -r requirements-test.txt
-      - run: ruff check app tests evaluate.py build_judgment_pool.py export_judgment_template.py import_judgment_template.py ingest_jobs.py migrations
-      - run: ruff format --check app tests evaluate.py build_judgment_pool.py export_judgment_template.py import_judgment_template.py ingest_jobs.py migrations
-      - run: python -m compileall -q app tests evaluate.py build_judgment_pool.py export_judgment_template.py import_judgment_template.py ingest_jobs.py
+      - run: ruff check app tests evaluate.py evaluate_rag.py evaluate_retrieval_smoke.py build_judgment_pool.py export_judgment_template.py import_judgment_template.py ingest_jobs.py migrations
+      - run: ruff format --check app tests evaluate.py evaluate_rag.py evaluate_retrieval_smoke.py build_judgment_pool.py export_judgment_template.py import_judgment_template.py ingest_jobs.py migrations
+      - run: python -m compileall -q app tests evaluate.py evaluate_rag.py evaluate_retrieval_smoke.py build_judgment_pool.py export_judgment_template.py import_judgment_template.py ingest_jobs.py migrations
       - run: python -m unittest discover -s tests -v
 
   postgres-pgvector:

@@ -1,5 +1,7 @@
 # CareerMatch AI
 
+[![CI](https://github.com/shubhamcore/CareerMatchAI/actions/workflows/ci.yml/badge.svg)](https://github.com/shubhamcore/CareerMatchAI/actions/workflows/ci.yml)
+
 A candidate-aware job-discovery MVP combining real MiniLM embeddings, hybrid retrieval, transparent ranking, evidence-grounded answers and a conversational job-matching agent.
 
 > **Demo data:** the bundled catalogue contains 15 synthetic listings. Company names and `example.com` URLs are illustrative placeholders, not live vacancies. Do not treat search output or offline benchmark results as claims about live jobs or production relevance.
@@ -9,6 +11,21 @@ A candidate-aware job-discovery MVP combining real MiniLM embeddings, hybrid ret
 Open the dashboard and search for `Python backend internships involving AI agents`. Inspect the match breakdown, switch to reciprocal rank fusion, then try the assistant with `Show me Python internships` and a listing detail request such as `Tell me about job-001`. The local assistant uses deterministic tools when no provider key is configured.
 
 See [local verification](docs/local-verification.md) for the latest checks and reproduction scope.
+
+## Architecture
+
+React sends search and assistant requests to FastAPI. Search combines MiniLM cosine similarity with keyword retrieval, then ranks eligible listings using skills, preferences and feedback. The assistant reads candidate-scoped conversation history, calls typed search and listing tools, and returns explanations with references to the evidence it retrieved. SQLite supports local demos. PostgreSQL uses Alembic migrations with pgvector and full-text indexes.
+
+| Component | Implementation |
+| --- | --- |
+| Search, filters and ranking | [`backend/app/search.py`](backend/app/search.py), [`backend/app/database.py`](backend/app/database.py) |
+| Assistant, tool contracts and evidence | [`backend/app/agent.py`](backend/app/agent.py), [`backend/app/rag.py`](backend/app/rag.py) |
+| Schema and refresh | [`backend/app/models.py`](backend/app/models.py), [`backend/ingest_jobs.py`](backend/ingest_jobs.py) |
+| Regression tests | [`backend/tests`](backend/tests) |
+
+The local demo uses 15 synthetic listings. The eight-case RAG check measures citation IDs and abstention. It does not measure whether every generated claim follows from its citations. The PostgreSQL integration and live LLM provider require separate verification.
+
+## Refresh the catalogue
 
 The catalogue importer accepts CSV and JSON snapshots. It reuses embeddings for unchanged listings and commits updates and optional deactivation in one database transaction. Failed imports preserve the previous snapshot. Use a distinct source name for each feed and stable listing IDs. Use `--deactivate-missing` only with a complete, nonempty snapshot of that source.
 
@@ -94,7 +111,7 @@ npm run format:check
 npm run build
 ```
 
-A GitHub Actions workflow is present for Python formatting/lint/tests, frontend lint/format/build, and a PostgreSQL 16 + pgvector service integration job. The workflow has not been run on GitHub in this review.
+[GitHub Actions](https://github.com/shubhamcore/CareerMatchAI/actions/workflows/ci.yml) checks Python formatting and tests, the frontend production build, and migrations and vector search on PostgreSQL 16 with pgvector.
 
 ### PostgreSQL integration test
 
@@ -106,9 +123,21 @@ POSTGRES_TEST_URL='postgresql+psycopg://user:pass@localhost:5432/careermatch_tes
   python -m unittest discover -s tests -p 'test_postgres_integration.py' -v
 ```
 
-This integration test is configured but **blocked locally** because PostgreSQL/pgvector, `psql`, and Docker are unavailable in the environment. The SQLite Alembic path is not evidence of PostgreSQL migration success.
+Use the GitHub Actions integration job for the PostgreSQL result. The local verification report covers the SQLite path.
 
-## Retrieval evaluation status
+## Offline retrieval comparison
+
+Run `python backend/evaluate_retrieval_smoke.py` from the repository root with the default, pinned MiniLM model and the backend dependencies installed. It builds a temporary SQLite index and applies identical queries to keyword search, weighted hybrid ranking and reciprocal rank fusion.
+
+| Ranking | nDCG@10 | MRR@10 | Recall@5 |
+| --- | ---: | ---: | ---: |
+| Keyword | 0.6684 | 0.6917 | 0.8125 |
+| Weighted hybrid | 0.8527 | 0.9062 | 0.8958 |
+| Reciprocal rank fusion | 0.7833 | 0.8438 | 0.9375 |
+
+The [eight synthetic queries and their relevance labels](backend/data/retrieval_smoke_qrels.json) cover all 15 fixture listings. Grades were assigned by a coding assistant before running the comparison and have not been independently reviewed. The [per-query results](docs/retrieval-smoke-results.json) show the retrieved rankings. These results apply to this fixture set. They do not estimate relevance on live job traffic or validate the separate pooled benchmark.
+
+## Pooled retrieval evaluation status
 
 The old `EVALUATION_RESULTS.json` numbers used an incomplete relevance set as if it were closed-world. That report has been invalidated and must not be cited as current performance.
 
@@ -148,7 +177,7 @@ The evaluator refuses to emit retrieval metrics until every pooled pair is annot
 - Mocked RAG/agent provider paths exercise citations, unsupported claims, misleading/contradictory sources, malformed messages, retries, invalid tool arguments, iteration caps and fallback. No live provider call was made.
 - SQLite migration from an empty file: **passed** at `a91225d5f16a (head)`; `job_embeddings_model_idx` count verified as exactly one. PostgreSQL empty-database migration, HNSW/GIN index creation and actual pgvector insertion/retrieval are blocked locally.
 - Frontend: `npm ci`, ESLint, Prettier check and Vite build all **passed** with exact direct dependency versions.
-- The CI workflow has been added but not executed remotely. Docker Compose, browser-driven end-to-end testing and live ingestion remain unverified.
+- At the time of this review, Docker Compose, browser-driven end-to-end testing and live ingestion remained unverified.
 - Cross-Encoder work is bounded by `MAX_RERANK_CANDIDATES` (default 100); set a smaller value for CPU-only deployments and benchmark the latency/quality trade-off before increasing it.
 
 ## Latest maintenance pass (2026-11-28)

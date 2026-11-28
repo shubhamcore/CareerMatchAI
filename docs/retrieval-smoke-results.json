@@ -1,0 +1,545 @@
+{
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "jobs": 15,
+  "queries": 8,
+  "judgment_policy": "Assistant-annotated synthetic smoke set. For each query, grade 2 means a strong match and grade 1 a partial match. Every other catalogue listing was judged grade 0 against that query's scope.",
+  "metrics": {
+    "keyword": {
+      "nDCG@10": 0.6684,
+      "MRR@10": 0.6917,
+      "Recall@5": 0.8125
+    },
+    "weighted": {
+      "nDCG@10": 0.8527,
+      "MRR@10": 0.9062,
+      "Recall@5": 0.8958
+    },
+    "rrf": {
+      "nDCG@10": 0.7833,
+      "MRR@10": 0.8438,
+      "Recall@5": 0.9375
+    }
+  },
+  "cases": [
+    {
+      "query": "Student role writing web service endpoints with Python and a relational database",
+      "systems": {
+        "keyword": {
+          "top_10": [
+            "job-004",
+            "job-005",
+            "job-008",
+            "job-013",
+            "job-015",
+            "job-001",
+            "job-002",
+            "job-003",
+            "job-006",
+            "job-007"
+          ],
+          "Recall@5": 0.5,
+          "Precision@5": 0.6,
+          "Recall@10": 0.8333,
+          "Precision@10": 0.5,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.6099
+        },
+        "weighted": {
+          "top_10": [
+            "job-015",
+            "job-004",
+            "job-008",
+            "job-013",
+            "job-005",
+            "job-010",
+            "job-007",
+            "job-001",
+            "job-009",
+            "job-011"
+          ],
+          "Recall@5": 0.5,
+          "Precision@5": 0.6,
+          "Recall@10": 1.0,
+          "Precision@10": 0.6,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.6833
+        },
+        "rrf": {
+          "top_10": [
+            "job-004",
+            "job-008",
+            "job-015",
+            "job-005",
+            "job-001",
+            "job-013",
+            "job-010",
+            "job-007",
+            "job-002",
+            "job-003"
+          ],
+          "Recall@5": 0.5,
+          "Precision@5": 0.6,
+          "Recall@10": 0.8333,
+          "Precision@10": 0.5,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.6179
+        }
+      }
+    },
+    {
+      "query": "Build chat assistants that look up facts and cite their sources",
+      "systems": {
+        "keyword": {
+          "top_10": [
+            "job-014",
+            "job-001",
+            "job-003",
+            "job-005",
+            "job-007",
+            "job-008",
+            "job-010",
+            "job-015",
+            "job-002",
+            "job-004"
+          ],
+          "Recall@5": 0.3333,
+          "Precision@5": 0.2,
+          "Recall@10": 0.6667,
+          "Precision@10": 0.2,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7991
+        },
+        "weighted": {
+          "top_10": [
+            "job-014",
+            "job-006",
+            "job-002",
+            "job-010",
+            "job-007",
+            "job-003",
+            "job-005",
+            "job-015",
+            "job-001",
+            "job-012"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.6,
+          "Recall@10": 1.0,
+          "Precision@10": 0.3,
+          "MRR@10": 1.0,
+          "nDCG@10": 1.0
+        },
+        "rrf": {
+          "top_10": [
+            "job-014",
+            "job-006",
+            "job-002",
+            "job-010",
+            "job-003",
+            "job-007",
+            "job-005",
+            "job-004",
+            "job-001",
+            "job-012"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.6,
+          "Recall@10": 1.0,
+          "Precision@10": 0.3,
+          "MRR@10": 1.0,
+          "nDCG@10": 1.0
+        }
+      }
+    },
+    {
+      "query": "Improve which products appear first in search or suggestions",
+      "systems": {
+        "keyword": {
+          "top_10": [
+            "job-003",
+            "job-012",
+            "job-005",
+            "job-006",
+            "job-001",
+            "job-002",
+            "job-008",
+            "job-011",
+            "job-013",
+            "job-014"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.6,
+          "Recall@10": 1.0,
+          "Precision@10": 0.3,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9871
+        },
+        "weighted": {
+          "top_10": [
+            "job-012",
+            "job-003",
+            "job-006",
+            "job-002",
+            "job-011",
+            "job-005",
+            "job-001",
+            "job-013",
+            "job-015",
+            "job-014"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.6,
+          "Recall@10": 1.0,
+          "Precision@10": 0.3,
+          "MRR@10": 1.0,
+          "nDCG@10": 1.0
+        },
+        "rrf": {
+          "top_10": [
+            "job-012",
+            "job-003",
+            "job-006",
+            "job-002",
+            "job-001",
+            "job-011",
+            "job-013",
+            "job-010",
+            "job-007",
+            "job-005"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.6,
+          "Recall@10": 1.0,
+          "Precision@10": 0.3,
+          "MRR@10": 1.0,
+          "nDCG@10": 1.0
+        }
+      }
+    },
+    {
+      "query": "Learn to turn raw operational records into trustworthy datasets",
+      "systems": {
+        "keyword": {
+          "top_10": [
+            "job-005",
+            "job-010",
+            "job-011",
+            "job-003",
+            "job-013",
+            "job-015",
+            "job-001",
+            "job-002",
+            "job-004",
+            "job-006"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.4,
+          "Recall@10": 1.0,
+          "Precision@10": 0.2,
+          "MRR@10": 1.0,
+          "nDCG@10": 1.0
+        },
+        "weighted": {
+          "top_10": [
+            "job-010",
+            "job-005",
+            "job-015",
+            "job-013",
+            "job-011",
+            "job-003",
+            "job-008",
+            "job-004",
+            "job-006",
+            "job-002"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.4,
+          "Recall@10": 1.0,
+          "Precision@10": 0.2,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7967
+        },
+        "rrf": {
+          "top_10": [
+            "job-010",
+            "job-005",
+            "job-015",
+            "job-013",
+            "job-003",
+            "job-004",
+            "job-008",
+            "job-002",
+            "job-006",
+            "job-011"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.4,
+          "Recall@10": 1.0,
+          "Precision@10": 0.2,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7967
+        }
+      }
+    },
+    {
+      "query": "Graduate job maintaining backend microservices for a payments business",
+      "systems": {
+        "keyword": {
+          "top_10": [
+            "job-005",
+            "job-008",
+            "job-015",
+            "job-001",
+            "job-004",
+            "job-009",
+            "job-013",
+            "job-002",
+            "job-003",
+            "job-006"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.6,
+          "Recall@10": 1.0,
+          "Precision@10": 0.3,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.6729
+        },
+        "weighted": {
+          "top_10": [
+            "job-008",
+            "job-015",
+            "job-005",
+            "job-001",
+            "job-013",
+            "job-009",
+            "job-004",
+            "job-011",
+            "job-007",
+            "job-002"
+          ],
+          "Recall@5": 0.6667,
+          "Precision@5": 0.4,
+          "Recall@10": 1.0,
+          "Precision@10": 0.3,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9597
+        },
+        "rrf": {
+          "top_10": [
+            "job-008",
+            "job-001",
+            "job-015",
+            "job-005",
+            "job-004",
+            "job-013",
+            "job-009",
+            "job-002",
+            "job-011",
+            "job-007"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.6,
+          "Recall@10": 1.0,
+          "Precision@10": 0.3,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9409
+        }
+      }
+    },
+    {
+      "query": "Intern helping an engineering team package software and automate operations",
+      "systems": {
+        "keyword": {
+          "top_10": [
+            "job-015",
+            "job-001",
+            "job-004",
+            "job-005",
+            "job-011",
+            "job-014",
+            "job-002",
+            "job-003",
+            "job-006",
+            "job-007"
+          ],
+          "Recall@5": 0.6667,
+          "Precision@5": 0.4,
+          "Recall@10": 0.6667,
+          "Precision@10": 0.2,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.4337
+        },
+        "weighted": {
+          "top_10": [
+            "job-011",
+            "job-014",
+            "job-009",
+            "job-001",
+            "job-005",
+            "job-015",
+            "job-002",
+            "job-007",
+            "job-004",
+            "job-006"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.6,
+          "Recall@10": 1.0,
+          "Precision@10": 0.3,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9515
+        },
+        "rrf": {
+          "top_10": [
+            "job-002",
+            "job-011",
+            "job-001",
+            "job-009",
+            "job-014",
+            "job-005",
+            "job-015",
+            "job-007",
+            "job-006",
+            "job-004"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.6,
+          "Recall@10": 1.0,
+          "Precision@10": 0.3,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.6835
+        }
+      }
+    },
+    {
+      "query": "Entry level role using numerical experiments to explain customer behavior",
+      "systems": {
+        "keyword": {
+          "top_10": [
+            "job-004",
+            "job-002",
+            "job-003",
+            "job-006",
+            "job-010",
+            "job-013",
+            "job-014",
+            "job-001",
+            "job-005",
+            "job-007"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.4,
+          "Recall@10": 1.0,
+          "Precision@10": 0.2,
+          "MRR@10": 0.3333,
+          "nDCG@10": 0.4573
+        },
+        "weighted": {
+          "top_10": [
+            "job-010",
+            "job-003",
+            "job-014",
+            "job-015",
+            "job-002",
+            "job-004",
+            "job-008",
+            "job-013",
+            "job-012",
+            "job-007"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.4,
+          "Recall@10": 1.0,
+          "Precision@10": 0.2,
+          "MRR@10": 1.0,
+          "nDCG@10": 1.0
+        },
+        "rrf": {
+          "top_10": [
+            "job-003",
+            "job-010",
+            "job-014",
+            "job-008",
+            "job-002",
+            "job-015",
+            "job-001",
+            "job-007",
+            "job-012",
+            "job-013"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.4,
+          "Recall@10": 1.0,
+          "Precision@10": 0.2,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7967
+        }
+      }
+    },
+    {
+      "query": "Student project shipping browser screens and connecting them to backend services",
+      "systems": {
+        "keyword": {
+          "top_10": [
+            "job-001",
+            "job-005",
+            "job-015",
+            "job-004",
+            "job-007",
+            "job-008",
+            "job-009",
+            "job-011",
+            "job-013",
+            "job-002"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.2,
+          "Recall@10": 1.0,
+          "Precision@10": 0.1,
+          "MRR@10": 0.2,
+          "nDCG@10": 0.3869
+        },
+        "weighted": {
+          "top_10": [
+            "job-015",
+            "job-001",
+            "job-009",
+            "job-007",
+            "job-005",
+            "job-013",
+            "job-004",
+            "job-011",
+            "job-008",
+            "job-014"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.2,
+          "Recall@10": 1.0,
+          "Precision@10": 0.1,
+          "MRR@10": 0.25,
+          "nDCG@10": 0.4307
+        },
+        "rrf": {
+          "top_10": [
+            "job-015",
+            "job-001",
+            "job-009",
+            "job-007",
+            "job-004",
+            "job-005",
+            "job-013",
+            "job-011",
+            "job-008",
+            "job-002"
+          ],
+          "Recall@5": 1.0,
+          "Precision@5": 0.2,
+          "Recall@10": 1.0,
+          "Precision@10": 0.1,
+          "MRR@10": 0.25,
+          "nDCG@10": 0.4307
+        }
+      }
+    }
+  ]
+}

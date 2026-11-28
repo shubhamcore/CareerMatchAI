@@ -28,6 +28,7 @@ class PostgresMigrationAndVectorTests(unittest.TestCase):
                 "Refusing destructive migration test: test database name must contain 'test'"
             )
         cls.engine = create_engine(POSTGRES_URL, pool_pre_ping=True)
+        cls.addClassCleanup(cls.engine.dispose)
         # This suite intentionally resets the public schema to prove an empty-database upgrade.
         with cls.engine.begin() as connection:
             connection.execute(text("DROP SCHEMA IF EXISTS public CASCADE"))
@@ -38,14 +39,7 @@ class PostgresMigrationAndVectorTests(unittest.TestCase):
             cwd=BACKEND,
             env=env,
             check=True,
-            capture_output=True,
-            text=True,
         )
-
-    @classmethod
-    def tearDownClass(cls):
-        if hasattr(cls, "engine"):
-            cls.engine.dispose()
 
     def test_migration_indexes_and_pgvector_cosine_query(self):
         with self.engine.begin() as connection:

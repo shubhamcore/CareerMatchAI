@@ -30,8 +30,7 @@ def run_migrations_online():
         poolclass=pool.NullPool,
     )
     with connectable.connect() as connection:
-        if connection.dialect.name == "postgresql":
-            connection.exec_driver_sql("CREATE EXTENSION IF NOT EXISTS vector")
+        # The revision installs pgvector inside Alembic's migration transaction.
         context.configure(
             connection=connection,
             target_metadata=target_metadata,

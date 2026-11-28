@@ -16,5 +16,6 @@ Release review on 28 November 2026.
 | SQLite migration | A new database reached Alembic revision `a91225d5f16a`. |
 | Frontend | Dependency installation, ESLint, Prettier and Vite production build passed. |
 | RAG review | Eight author-annotated cases. Citation reference validity 1.0, evidence ID coverage 0.6154, abstention accuracy 1.0. See `rag-review-local.json`. |
+| Retrieval smoke benchmark | Real MiniLM on SQLite. On eight assistant-annotated queries over 15 synthetic listings, nDCG@10 was 0.6684 for keyword, 0.8527 for weighted hybrid and 0.7833 for RRF. See `retrieval-smoke-results.json`. |
 
-The catalogue uses synthetic data. The RAG checks cover citation references and abstention in the deterministic path. The pooled retrieval judgments are pending, so the release does not report retrieval quality metrics. Docker Compose, PostgreSQL/pgvector runtime and live LLM provider calls remain unverified.
+The catalogue uses synthetic data. The RAG checks cover citation references and abstention in the deterministic path. The separate pooled retrieval judgments are pending. Docker Compose and live LLM provider calls were outside this run. See [GitHub Actions](https://github.com/shubhamcore/CareerMatchAI/actions/workflows/ci.yml) for the PostgreSQL integration result.

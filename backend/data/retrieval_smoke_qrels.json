@@ -1,0 +1,14 @@
+{
+  "catalogue_ids": ["job-001", "job-002", "job-003", "job-004", "job-005", "job-006", "job-007", "job-008", "job-009", "job-010", "job-011", "job-012", "job-013", "job-014", "job-015"],
+  "judgment_policy": "Assistant-annotated synthetic smoke set. For each query, grade 2 means a strong match and grade 1 a partial match. Every other catalogue listing was judged grade 0 against that query's scope.",
+  "queries": [
+    {"query": "Student role writing web service endpoints with Python and a relational database", "scope": "Strong: internship developing Python APIs with SQL. Partial: API-focused internship or equivalent graduate role with some overlap.", "grades": {"job-001": 2, "job-007": 2, "job-013": 2, "job-004": 1, "job-009": 1, "job-015": 1}},
+    {"query": "Build chat assistants that look up facts and cite their sources", "scope": "Strong: conversational assistants with evidence and citations. Partial: tool-using or language-model retrieval role without explicit citations.", "grades": {"job-014": 2, "job-002": 1, "job-006": 1}},
+    {"query": "Improve which products appear first in search or suggestions", "scope": "Strong: product search relevance or recommendation ranking. Partial: semantic retrieval research in another domain.", "grades": {"job-003": 2, "job-012": 2, "job-006": 1}},
+    {"query": "Learn to turn raw operational records into trustworthy datasets", "scope": "Strong: data ingestion, validation and transformation work. Partial: Python data pipelines as part of another role.", "grades": {"job-005": 2, "job-010": 1}},
+    {"query": "Graduate job maintaining backend microservices for a payments business", "scope": "Strong: payments platform development. Partial: full-time backend services in another domain.", "grades": {"job-008": 2, "job-004": 1, "job-015": 1}},
+    {"query": "Intern helping an engineering team package software and automate operations", "scope": "Strong: internship in cloud automation and containers. Partial: developer tools or backend internship with container work.", "grades": {"job-011": 2, "job-009": 1, "job-001": 1}},
+    {"query": "Entry level role using numerical experiments to explain customer behavior", "scope": "Strong: early-career data science on customer data. Partial: product interaction analysis for recommendations.", "grades": {"job-010": 2, "job-003": 1}},
+    {"query": "Student project shipping browser screens and connecting them to backend services", "scope": "Strong: internship spanning frontend and backend delivery.", "grades": {"job-007": 2}}
+  ]
+}
