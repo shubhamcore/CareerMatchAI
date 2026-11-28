@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: sqlite:///./ci-test.db
+      EMBEDDING_BACKEND: hash-fallback
+      ENVIRONMENT: development
+      AUTH_SECRET: ci-test-secret-not-for-deployment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements-test.txt
+      - run: python -m pip install -r requirements-test.txt
+      - run: ruff check app tests evaluate.py build_judgment_pool.py export_judgment_template.py import_judgment_template.py ingest_jobs.py migrations
+      - run: ruff format --check app tests evaluate.py build_judgment_pool.py export_judgment_template.py import_judgment_template.py ingest_jobs.py migrations
+      - run: python -m compileall -q app tests evaluate.py build_judgment_pool.py export_judgment_template.py import_judgment_template.py ingest_jobs.py
+      - run: python -m unittest discover -s tests -v
+
+  postgres-pgvector:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: careermatch_test
+          POSTGRES_USER: careermatch
+          POSTGRES_PASSWORD: ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U careermatch -d careermatch_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      POSTGRES_TEST_URL: postgresql+psycopg://careermatch:ci-only-password@localhost:5432/careermatch_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements-test.txt
+      - run: python -m pip install -r requirements-test.txt
+      - run: python -m unittest discover -s tests -p 'test_postgres_integration.py' -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run build

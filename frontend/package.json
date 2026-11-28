@@ -1,0 +1,27 @@
+{
+  "name": "careermatch-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "lint": "eslint src --max-warnings=0",
+    "format:check": "prettier --check src/main.jsx src/style.css vite.config.js eslint.config.js"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "6.3.0",
+    "lucide-react": "0.468.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.14.0",
+    "prettier": "3.10.1"
+  }
+}

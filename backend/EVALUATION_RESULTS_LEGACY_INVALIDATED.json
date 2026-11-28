@@ -1,0 +1,1684 @@
+{
+  "evaluation_date_utc": "2026-11-27T16:11:25.659324+00:00",
+  "dataset": {
+    "version": "synthetic-qrels-v2",
+    "type": "synthetic-manually-labelled-demo",
+    "query_count": 15,
+    "job_count": 15,
+    "closed_world": true,
+    "explicit_zero_judgements": 45,
+    "limitations": "Small synthetic, manually authored qrels; relevance labels require independent review. Unjudged pairs are treated non-relevant only because this dataset declares closed_world."
+  },
+  "embedding": {
+    "backend": "sentence-transformers",
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "main",
+    "dimension": 384,
+    "is_neural_model": true
+  },
+  "retrieval_configuration": {
+    "fusion_weights": {
+      "dense": 0.44,
+      "keyword": 0.24,
+      "skills": 0.16,
+      "experience": 0.08,
+      "preferences": 0.08
+    },
+    "reranker_enabled": true,
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_warmup_ms": 397.601,
+    "retrieval_candidate_cap": 200
+  },
+  "retrieval_metrics": {
+    "keyword_only": {
+      "Recall@5": 0.7378,
+      "Precision@5": 0.6667,
+      "Recall@10": 0.89,
+      "Precision@10": 0.4067,
+      "MRR@10": 0.9667,
+      "nDCG@10": 0.8932,
+      "latency_ms": {
+        "p50": 1.697,
+        "p95": 4.148
+      }
+    },
+    "dense_vector": {
+      "Recall@5": 0.8644,
+      "Precision@5": 0.7733,
+      "Recall@10": 0.9867,
+      "Precision@10": 0.4467,
+      "MRR@10": 1.0,
+      "nDCG@10": 0.9739,
+      "latency_ms": {
+        "p50": 24.332,
+        "p95": 30.227
+      }
+    },
+    "hybrid_weighted": {
+      "Recall@5": 0.8344,
+      "Precision@5": 0.7467,
+      "Recall@10": 0.9867,
+      "Precision@10": 0.4467,
+      "MRR@10": 1.0,
+      "nDCG@10": 0.9631,
+      "latency_ms": {
+        "p50": 7.356,
+        "p95": 10.115
+      }
+    },
+    "hybrid_rrf": {
+      "Recall@5": 0.8311,
+      "Precision@5": 0.7467,
+      "Recall@10": 0.97,
+      "Precision@10": 0.44,
+      "MRR@10": 1.0,
+      "nDCG@10": 0.9437,
+      "latency_ms": {
+        "p50": 7.318,
+        "p95": 8.406
+      }
+    },
+    "hybrid_cross_encoder": {
+      "Recall@5": 0.7911,
+      "Precision@5": 0.7067,
+      "Recall@10": 0.9433,
+      "Precision@10": 0.4267,
+      "MRR@10": 0.9667,
+      "nDCG@10": 0.94,
+      "reranking_latency_ms": {
+        "p50": 367.98,
+        "p95": 451.95
+      },
+      "end_to_end_latency_ms": {
+        "p50": 376.678,
+        "p95": 460.769
+      }
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "q01",
+      "query": "Python backend internship using FastAPI REST APIs",
+      "judged_positive": 6,
+      "judged_negative": 3,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-001",
+            "job-013",
+            "job-004",
+            "job-007",
+            "job-015",
+            "job-002",
+            "job-009",
+            "job-005",
+            "job-011",
+            "job-003"
+          ],
+          "metrics": {
+            "Recall@5": 0.6667,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.6,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9607
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-001",
+            "job-013",
+            "job-004",
+            "job-009",
+            "job-007",
+            "job-011",
+            "job-015",
+            "job-002",
+            "job-014",
+            "job-012"
+          ],
+          "metrics": {
+            "Recall@5": 0.6667,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.6,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9638
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-001",
+            "job-013",
+            "job-004",
+            "job-007",
+            "job-015",
+            "job-002",
+            "job-009",
+            "job-011",
+            "job-005",
+            "job-014"
+          ],
+          "metrics": {
+            "Recall@5": 0.6667,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.6,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9607
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-001",
+            "job-013",
+            "job-004",
+            "job-007",
+            "job-009",
+            "job-015",
+            "job-002",
+            "job-011",
+            "job-003",
+            "job-005"
+          ],
+          "metrics": {
+            "Recall@5": 0.6667,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.6,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9638
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q02",
+      "query": "remote internship building AI agents with retrieval augmented generation",
+      "judged_positive": 5,
+      "judged_negative": 3,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-002",
+            "job-006",
+            "job-014",
+            "job-001",
+            "job-003",
+            "job-004",
+            "job-007",
+            "job-009",
+            "job-011",
+            "job-012"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9567
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-002",
+            "job-006",
+            "job-014",
+            "job-012",
+            "job-009",
+            "job-011",
+            "job-003",
+            "job-001",
+            "job-007",
+            "job-005"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9535
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-002",
+            "job-006",
+            "job-014",
+            "job-012",
+            "job-009",
+            "job-011",
+            "job-003",
+            "job-001",
+            "job-007",
+            "job-004"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9535
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-002",
+            "job-006",
+            "job-014",
+            "job-012",
+            "job-009",
+            "job-003",
+            "job-001",
+            "job-011",
+            "job-007",
+            "job-004"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9548
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q03",
+      "query": "semantic search embeddings ranking and retrieval relevance",
+      "judged_positive": 5,
+      "judged_negative": 3,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-012",
+            "job-002",
+            "job-003",
+            "job-006"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 0.8,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.8501
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-012",
+            "job-006",
+            "job-002",
+            "job-003",
+            "job-007",
+            "job-005",
+            "job-014",
+            "job-001",
+            "job-010",
+            "job-004"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.983
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-012",
+            "job-006",
+            "job-003",
+            "job-002",
+            "job-007",
+            "job-005",
+            "job-014",
+            "job-001",
+            "job-010",
+            "job-004"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9735
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-012",
+            "job-006",
+            "job-002",
+            "job-003",
+            "job-001",
+            "job-007",
+            "job-005",
+            "job-004",
+            "job-010",
+            "job-014"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9739
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q04",
+      "query": "Python SQL data engineering internship and pipelines",
+      "judged_positive": 5,
+      "judged_negative": 3,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-005",
+            "job-001",
+            "job-010",
+            "job-003",
+            "job-007",
+            "job-015",
+            "job-008",
+            "job-011",
+            "job-013",
+            "job-014"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9483
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-005",
+            "job-010",
+            "job-001",
+            "job-015",
+            "job-008",
+            "job-004",
+            "job-009",
+            "job-013",
+            "job-007",
+            "job-003"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9789
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-005",
+            "job-010",
+            "job-015",
+            "job-007",
+            "job-003",
+            "job-001",
+            "job-008",
+            "job-013",
+            "job-011",
+            "job-004"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9934
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-005",
+            "job-010",
+            "job-001",
+            "job-015",
+            "job-003",
+            "job-008",
+            "job-007",
+            "job-004",
+            "job-013",
+            "job-009"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 1.0,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9876
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q05",
+      "query": "React frontend role connecting APIs for a fresher",
+      "judged_positive": 4,
+      "judged_negative": 4,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-007",
+            "job-001",
+            "job-009",
+            "job-013",
+            "job-015",
+            "job-002",
+            "job-003",
+            "job-004",
+            "job-005",
+            "job-006"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9868
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-007",
+            "job-015",
+            "job-001",
+            "job-009",
+            "job-013",
+            "job-004",
+            "job-008",
+            "job-014",
+            "job-002",
+            "job-010"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9949
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-007",
+            "job-015",
+            "job-001",
+            "job-009",
+            "job-013",
+            "job-004",
+            "job-014",
+            "job-002",
+            "job-005",
+            "job-011"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9949
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-007",
+            "job-001",
+            "job-009",
+            "job-015",
+            "job-013",
+            "job-004",
+            "job-002",
+            "job-008",
+            "job-005",
+            "job-003"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9868
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q06",
+      "query": "entry level Python backend job in Patna",
+      "judged_positive": 4,
+      "judged_negative": 3,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-004",
+            "job-001",
+            "job-005",
+            "job-013",
+            "job-015",
+            "job-003",
+            "job-006",
+            "job-009",
+            "job-011",
+            "job-012"
+          ],
+          "metrics": {
+            "Recall@5": 0.75,
+            "Precision@5": 0.6,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 0.5,
+            "nDCG@10": 0.4771
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-015",
+            "job-009",
+            "job-001",
+            "job-013",
+            "job-008",
+            "job-004",
+            "job-007",
+            "job-003",
+            "job-005",
+            "job-011"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 1.0
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-015",
+            "job-004",
+            "job-001",
+            "job-013",
+            "job-009",
+            "job-005",
+            "job-003",
+            "job-008",
+            "job-007",
+            "job-011"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9715
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-001",
+            "job-004",
+            "job-015",
+            "job-009",
+            "job-013",
+            "job-005",
+            "job-003",
+            "job-008",
+            "job-007",
+            "job-011"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.6211
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q07",
+      "query": "cloud automation internship with Docker AWS and Linux",
+      "judged_positive": 5,
+      "judged_negative": 3,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-011",
+            "job-001",
+            "job-004",
+            "job-007",
+            "job-008",
+            "job-009"
+          ],
+          "metrics": {
+            "Recall@5": 0.6,
+            "Precision@5": 0.6,
+            "Recall@10": 0.8,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.8796
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-011",
+            "job-001",
+            "job-004",
+            "job-009",
+            "job-005",
+            "job-008",
+            "job-002",
+            "job-013",
+            "job-007",
+            "job-014"
+          ],
+          "metrics": {
+            "Recall@5": 0.6,
+            "Precision@5": 0.6,
+            "Recall@10": 0.8,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.8913
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-011",
+            "job-001",
+            "job-009",
+            "job-004",
+            "job-008",
+            "job-007",
+            "job-005",
+            "job-002",
+            "job-013",
+            "job-014"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 0.8,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.918
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-011",
+            "job-001",
+            "job-004",
+            "job-009",
+            "job-008",
+            "job-002",
+            "job-005",
+            "job-007",
+            "job-003",
+            "job-013"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 0.8,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.8995
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q08",
+      "query": "NLP transformers PyTorch language model internship",
+      "judged_positive": 4,
+      "judged_negative": 3,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-006",
+            "job-001",
+            "job-007",
+            "job-010",
+            "job-011"
+          ],
+          "metrics": {
+            "Recall@5": 0.25,
+            "Precision@5": 0.2,
+            "Recall@10": 0.25,
+            "Precision@10": 0.1,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.6467
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-006",
+            "job-014",
+            "job-002",
+            "job-003",
+            "job-012",
+            "job-007",
+            "job-005",
+            "job-009",
+            "job-015",
+            "job-011"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9508
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-006",
+            "job-014",
+            "job-002",
+            "job-007",
+            "job-003",
+            "job-011",
+            "job-001",
+            "job-012",
+            "job-010",
+            "job-005"
+          ],
+          "metrics": {
+            "Recall@5": 0.75,
+            "Precision@5": 0.6,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9311
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-006",
+            "job-002",
+            "job-003",
+            "job-007",
+            "job-001",
+            "job-014",
+            "job-005",
+            "job-012",
+            "job-011",
+            "job-009"
+          ],
+          "metrics": {
+            "Recall@5": 0.5,
+            "Precision@5": 0.4,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.942
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q09",
+      "query": "junior data scientist statistics pandas and machine learning",
+      "judged_positive": 3,
+      "judged_negative": 4,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-010",
+            "job-003",
+            "job-004",
+            "job-005",
+            "job-013"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.6,
+            "Recall@10": 1.0,
+            "Precision@10": 0.3,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9926
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-010",
+            "job-003",
+            "job-005",
+            "job-004",
+            "job-012",
+            "job-008",
+            "job-015",
+            "job-011",
+            "job-001",
+            "job-006"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.6,
+            "Recall@10": 1.0,
+            "Precision@10": 0.3,
+            "MRR@10": 1.0,
+            "nDCG@10": 1.0
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-010",
+            "job-003",
+            "job-005",
+            "job-004",
+            "job-012",
+            "job-013",
+            "job-008",
+            "job-015",
+            "job-011",
+            "job-001"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.6,
+            "Recall@10": 1.0,
+            "Precision@10": 0.3,
+            "MRR@10": 1.0,
+            "nDCG@10": 1.0
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-010",
+            "job-003",
+            "job-005",
+            "job-004",
+            "job-001",
+            "job-008",
+            "job-002",
+            "job-012",
+            "job-006",
+            "job-011"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.6,
+            "Recall@10": 1.0,
+            "Precision@10": 0.3,
+            "MRR@10": 1.0,
+            "nDCG@10": 1.0
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q10",
+      "query": "backend service microservices PostgreSQL production platform engineer 1 to 3 years",
+      "judged_positive": 5,
+      "judged_negative": 2,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-008",
+            "job-013",
+            "job-001",
+            "job-004",
+            "job-005",
+            "job-009",
+            "job-015",
+            "job-002",
+            "job-003",
+            "job-006"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9555
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-008",
+            "job-001",
+            "job-004",
+            "job-015",
+            "job-013",
+            "job-005",
+            "job-009",
+            "job-011",
+            "job-007",
+            "job-010"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 1.0,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9744
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-008",
+            "job-005",
+            "job-001",
+            "job-013",
+            "job-004",
+            "job-015",
+            "job-007",
+            "job-009",
+            "job-010",
+            "job-011"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9253
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-008",
+            "job-001",
+            "job-004",
+            "job-013",
+            "job-005",
+            "job-015",
+            "job-009",
+            "job-007",
+            "job-003",
+            "job-002"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9714
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q11",
+      "query": "customer support conversational assistant grounded LLM answers evidence evaluation",
+      "judged_positive": 4,
+      "judged_negative": 3,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-014",
+            "job-002",
+            "job-003",
+            "job-010",
+            "job-012"
+          ],
+          "metrics": {
+            "Recall@5": 0.75,
+            "Precision@5": 0.6,
+            "Recall@10": 0.75,
+            "Precision@10": 0.3,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9446
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-014",
+            "job-002",
+            "job-006",
+            "job-010",
+            "job-015",
+            "job-007",
+            "job-012",
+            "job-003",
+            "job-008",
+            "job-001"
+          ],
+          "metrics": {
+            "Recall@5": 0.75,
+            "Precision@5": 0.6,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9901
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-014",
+            "job-002",
+            "job-012",
+            "job-010",
+            "job-006",
+            "job-003",
+            "job-015",
+            "job-007",
+            "job-008",
+            "job-001"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9955
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-014",
+            "job-002",
+            "job-010",
+            "job-006",
+            "job-012",
+            "job-003",
+            "job-001",
+            "job-007",
+            "job-005",
+            "job-015"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9885
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q12",
+      "query": "software trainee fresher SQL REST APIs Patna",
+      "judged_positive": 4,
+      "judged_negative": 3,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-015",
+            "job-001",
+            "job-007",
+            "job-013",
+            "job-002",
+            "job-003",
+            "job-005",
+            "job-009",
+            "job-011",
+            "job-004"
+          ],
+          "metrics": {
+            "Recall@5": 0.75,
+            "Precision@5": 0.6,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9784
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-015",
+            "job-007",
+            "job-001",
+            "job-013",
+            "job-008",
+            "job-004",
+            "job-010",
+            "job-002",
+            "job-009",
+            "job-003"
+          ],
+          "metrics": {
+            "Recall@5": 0.75,
+            "Precision@5": 0.6,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9615
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-015",
+            "job-007",
+            "job-001",
+            "job-013",
+            "job-003",
+            "job-005",
+            "job-010",
+            "job-008",
+            "job-002",
+            "job-009"
+          ],
+          "metrics": {
+            "Recall@5": 0.75,
+            "Precision@5": 0.6,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9601
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-015",
+            "job-007",
+            "job-001",
+            "job-013",
+            "job-002",
+            "job-003",
+            "job-004",
+            "job-008",
+            "job-010",
+            "job-005"
+          ],
+          "metrics": {
+            "Recall@5": 0.75,
+            "Precision@5": 0.6,
+            "Recall@10": 0.75,
+            "Precision@10": 0.3,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9263
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q13",
+      "query": "payments platform Python backend PostgreSQL CI CD",
+      "judged_positive": 5,
+      "judged_negative": 2,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-008",
+            "job-001",
+            "job-004",
+            "job-005",
+            "job-013",
+            "job-009",
+            "job-015",
+            "job-002",
+            "job-003",
+            "job-006"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9648
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-008",
+            "job-004",
+            "job-013",
+            "job-001",
+            "job-015",
+            "job-005",
+            "job-011",
+            "job-009",
+            "job-010",
+            "job-003"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 1.0,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 1.0
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-008",
+            "job-005",
+            "job-004",
+            "job-013",
+            "job-001",
+            "job-015",
+            "job-010",
+            "job-003",
+            "job-009",
+            "job-007"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9474
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-008",
+            "job-004",
+            "job-001",
+            "job-005",
+            "job-013",
+            "job-015",
+            "job-009",
+            "job-003",
+            "job-010",
+            "job-011"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9927
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q14",
+      "query": "search relevance internship evaluation Recall MRR nDCG",
+      "judged_positive": 4,
+      "judged_negative": 3,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-012",
+            "job-002",
+            "job-003",
+            "job-001",
+            "job-007",
+            "job-011",
+            "job-014"
+          ],
+          "metrics": {
+            "Recall@5": 0.5,
+            "Precision@5": 0.4,
+            "Recall@10": 0.75,
+            "Precision@10": 0.3,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.8992
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-012",
+            "job-003",
+            "job-006",
+            "job-002",
+            "job-014",
+            "job-007",
+            "job-001",
+            "job-010",
+            "job-005",
+            "job-011"
+          ],
+          "metrics": {
+            "Recall@5": 1.0,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9955
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-012",
+            "job-014",
+            "job-003",
+            "job-002",
+            "job-007",
+            "job-006",
+            "job-001",
+            "job-011",
+            "job-010",
+            "job-005"
+          ],
+          "metrics": {
+            "Recall@5": 0.75,
+            "Precision@5": 0.6,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9658
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-012",
+            "job-003",
+            "job-002",
+            "job-014",
+            "job-001",
+            "job-006",
+            "job-007",
+            "job-005",
+            "job-011",
+            "job-010"
+          ],
+          "metrics": {
+            "Recall@5": 0.75,
+            "Precision@5": 0.6,
+            "Recall@10": 1.0,
+            "Precision@10": 0.4,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9854
+          }
+        }
+      }
+    },
+    {
+      "query_id": "q15",
+      "query": "remote backend API internship testing Docker developer tools",
+      "judged_positive": 5,
+      "judged_negative": 3,
+      "results": {
+        "keyword_only": {
+          "top10": [
+            "job-009",
+            "job-001",
+            "job-002",
+            "job-004",
+            "job-007",
+            "job-011",
+            "job-005",
+            "job-006",
+            "job-013",
+            "job-014"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9568
+          }
+        },
+        "dense_vector": {
+          "top10": [
+            "job-009",
+            "job-001",
+            "job-004",
+            "job-011",
+            "job-013",
+            "job-015",
+            "job-002",
+            "job-007",
+            "job-005",
+            "job-008"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9711
+          }
+        },
+        "hybrid_weighted": {
+          "top10": [
+            "job-009",
+            "job-001",
+            "job-011",
+            "job-004",
+            "job-002",
+            "job-007",
+            "job-013",
+            "job-015",
+            "job-005",
+            "job-014"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9554
+          }
+        },
+        "hybrid_rrf": {
+          "top10": [
+            "job-009",
+            "job-001",
+            "job-004",
+            "job-011",
+            "job-002",
+            "job-007",
+            "job-013",
+            "job-005",
+            "job-015",
+            "job-006"
+          ],
+          "metrics": {
+            "Recall@5": 0.8,
+            "Precision@5": 0.8,
+            "Recall@10": 1.0,
+            "Precision@10": 0.5,
+            "MRR@10": 1.0,
+            "nDCG@10": 0.9616
+          }
+        }
+      }
+    }
+  ],
+  "rag": {
+    "dataset_version": "rag-eval-synthetic-v1",
+    "type": "synthetic-manually-authored-cases",
+    "metrics": {
+      "citation_reference_validity": 1.0,
+      "evidence_support_rate": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "answer_relevance_term_coverage": 0.7222,
+      "abstention_accuracy": 1.0,
+      "latency_ms": {
+        "p50": 0.091,
+        "p95": 0.299
+      }
+    },
+    "per_case": [
+      {
+        "case_id": "r01",
+        "mode": "evidence-template",
+        "abstained": false,
+        "expected_abstain": false,
+        "claims": [
+          {
+            "text": "Your listed FastAPI, Python skill(s) also appear in this job's listed skills.",
+            "evidence_refs": [
+              "candidate:candidate_skills",
+              "job-001:skills"
+            ],
+            "citations": [
+              "candidate-profile://authenticated-user",
+              "https://example.com/jobs/backend-intern-northstar"
+            ]
+          },
+          {
+            "text": "Backend Engineering Intern at Northstar Labs is listed as Internship in Bengaluru, India (Hybrid).",
+            "evidence_refs": [
+              "job-001:title",
+              "job-001:location",
+              "job-001:work_mode"
+            ],
+            "citations": [
+              "https://example.com/jobs/backend-intern-northstar",
+              "https://example.com/jobs/backend-intern-northstar",
+              "https://example.com/jobs/backend-intern-northstar"
+            ]
+          }
+        ],
+        "answer": "Your listed FastAPI, Python skill(s) also appear in this job's listed skills. [candidate:candidate_skills] [job-001:skills]\n\nBackend Engineering Intern at Northstar Labs is listed as Internship in Bengaluru, India (Hybrid). [job-001:title] [job-001:location] [job-001:work_mode]",
+        "latency_ms": 0.299
+      },
+      {
+        "case_id": "r02",
+        "mode": "evidence-template",
+        "abstained": false,
+        "expected_abstain": false,
+        "claims": [
+          {
+            "text": "Your listed Python, RAG skill(s) also appear in this job's listed skills.",
+            "evidence_refs": [
+              "candidate:candidate_skills",
+              "job-002:skills"
+            ],
+            "citations": [
+              "candidate-profile://authenticated-user",
+              "https://example.com/jobs/ai-agent-intern-elip"
+            ]
+          },
+          {
+            "text": "AI Agent Developer Intern at Elip Systems is listed as Internship in Remote, India (Remote).",
+            "evidence_refs": [
+              "job-002:title",
+              "job-002:location",
+              "job-002:work_mode"
+            ],
+            "citations": [
+              "https://example.com/jobs/ai-agent-intern-elip",
+              "https://example.com/jobs/ai-agent-intern-elip",
+              "https://example.com/jobs/ai-agent-intern-elip"
+            ]
+          }
+        ],
+        "answer": "Your listed Python, RAG skill(s) also appear in this job's listed skills. [candidate:candidate_skills] [job-002:skills]\n\nAI Agent Developer Intern at Elip Systems is listed as Internship in Remote, India (Remote). [job-002:title] [job-002:location] [job-002:work_mode]",
+        "latency_ms": 0.177
+      },
+      {
+        "case_id": "r03",
+        "mode": "abstain",
+        "abstained": true,
+        "expected_abstain": true,
+        "claims": [],
+        "answer": "The retrieved listing does not provide salary or compensation information, so I can’t answer that from the available evidence.",
+        "latency_ms": 0.054
+      },
+      {
+        "case_id": "r04",
+        "mode": "abstain",
+        "abstained": true,
+        "expected_abstain": true,
+        "claims": [],
+        "answer": "I couldn't find a relevant listing in the current catalogue. Try a broader query or adjust your filters.",
+        "latency_ms": 0.002
+      },
+      {
+        "case_id": "r05",
+        "mode": "evidence-template",
+        "abstained": false,
+        "expected_abstain": false,
+        "claims": [
+          {
+            "text": "Your listed Python, React skill(s) also appear in this job's listed skills.",
+            "evidence_refs": [
+              "candidate:candidate_skills",
+              "job-007:skills"
+            ],
+            "citations": [
+              "candidate-profile://authenticated-user",
+              "https://example.com/jobs/fullstack-intern-brightdesk"
+            ]
+          },
+          {
+            "text": "Full Stack Developer Intern at BrightDesk is listed as Internship in Delhi NCR, India (Hybrid).",
+            "evidence_refs": [
+              "job-007:title",
+              "job-007:location",
+              "job-007:work_mode"
+            ],
+            "citations": [
+              "https://example.com/jobs/fullstack-intern-brightdesk",
+              "https://example.com/jobs/fullstack-intern-brightdesk",
+              "https://example.com/jobs/fullstack-intern-brightdesk"
+            ]
+          }
+        ],
+        "answer": "Your listed Python, React skill(s) also appear in this job's listed skills. [candidate:candidate_skills] [job-007:skills]\n\nFull Stack Developer Intern at BrightDesk is listed as Internship in Delhi NCR, India (Hybrid). [job-007:title] [job-007:location] [job-007:work_mode]",
+        "latency_ms": 0.091
+      },
+      {
+        "case_id": "r06",
+        "mode": "evidence-template",
+        "abstained": false,
+        "expected_abstain": false,
+        "claims": [
+          {
+            "text": "Your listed Python, SQL skill(s) also appear in this job's listed skills.",
+            "evidence_refs": [
+              "candidate:candidate_skills",
+              "job-015:skills"
+            ],
+            "citations": [
+              "candidate-profile://authenticated-user",
+              "https://example.com/jobs/backend-trainee-launchpad"
+            ]
+          },
+          {
+            "text": "Backend Software Trainee at Launchpad Tech is listed as Full-time in Patna, India (On-site).",
+            "evidence_refs": [
+              "job-015:title",
+              "job-015:location",
+              "job-015:work_mode"
+            ],
+            "citations": [
+              "https://example.com/jobs/backend-trainee-launchpad",
+              "https://example.com/jobs/backend-trainee-launchpad",
+              "https://example.com/jobs/backend-trainee-launchpad"
+            ]
+          }
+        ],
+        "answer": "Your listed Python, SQL skill(s) also appear in this job's listed skills. [candidate:candidate_skills] [job-015:skills]\n\nBackend Software Trainee at Launchpad Tech is listed as Full-time in Patna, India (On-site). [job-015:title] [job-015:location] [job-015:work_mode]",
+        "latency_ms": 0.161
+      }
+    ]
+  },
+  "claims_policy": "Metrics are measured by this run. Retrieval score is never treated as probability. Fallback runs are diagnostic only."
+}

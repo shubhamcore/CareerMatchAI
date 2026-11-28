@@ -1,0 +1,10 @@
+.git
+.env
+.venv
+__pycache__
+*.py[cod]
+*.db
+node_modules
+frontend/dist
+.cache
+coverage

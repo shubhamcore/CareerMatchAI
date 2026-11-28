@@ -1,0 +1,318 @@
+{
+  "run_at_utc": "2026-11-27T20:10:37.045603+00:00",
+  "dataset_version": "rag-eval-synthetic-v1",
+  "annotation_status": "author-annotated; independent reviewer still required",
+  "provider_enabled": false,
+  "provider_model": null,
+  "result": {
+    "metrics": {
+      "citation_reference_validity": 1.0,
+      "annotated_evidence_id_coverage": 0.6154,
+      "abstention_accuracy": 1.0,
+      "latency_ms": {
+        "p50": 0.094,
+        "p95": 0.873
+      }
+    },
+    "manual_semantic_support_review": "required; no lexical support rate is reported",
+    "annotation_policy": "Each gold_supported_facts entry was manually assigned source evidence IDs for this fixture. This is a citation/fact checklist, not an automated semantic-entailment label; independent review is required.",
+    "per_case": [
+      {
+        "case_id": "r01",
+        "mode": "evidence-template",
+        "expected_abstain": false,
+        "actual_abstain": false,
+        "abstention_correct": true,
+        "answer": "Your listed FastAPI, Python skill(s) also appear in this job's listed skills. [candidate:candidate_skills] [job-001:skills]\n\nBackend Engineering Intern at Northstar Labs is listed as Internship in Bengaluru, India (Hybrid). [job-001:title] [job-001:company] [job-001:employment_type] [job-001:location] [job-001:work_mode]",
+        "claims": [
+          {
+            "text": "Your listed FastAPI, Python skill(s) also appear in this job's listed skills.",
+            "evidence_refs": [
+              "candidate:candidate_skills",
+              "job-001:skills"
+            ],
+            "citations": [
+              "candidate-profile://authenticated-user",
+              "https://example.com/jobs/backend-intern-northstar"
+            ]
+          },
+          {
+            "text": "Backend Engineering Intern at Northstar Labs is listed as Internship in Bengaluru, India (Hybrid).",
+            "evidence_refs": [
+              "job-001:title",
+              "job-001:company",
+              "job-001:employment_type",
+              "job-001:location",
+              "job-001:work_mode"
+            ],
+            "citations": [
+              "https://example.com/jobs/backend-intern-northstar",
+              "https://example.com/jobs/backend-intern-northstar",
+              "https://example.com/jobs/backend-intern-northstar",
+              "https://example.com/jobs/backend-intern-northstar",
+              "https://example.com/jobs/backend-intern-northstar"
+            ]
+          }
+        ],
+        "gold_supported_facts": [
+          {
+            "fact_id": "profile_skill_overlap",
+            "statement": "FastAPI and Python appear in both the profile and job skill lists.",
+            "evidence_ids": [
+              "candidate:candidate_skills",
+              "job-001:skills"
+            ]
+          },
+          {
+            "fact_id": "job_metadata",
+            "statement": "Role, employer, employment type, location and work mode match the listing fields.",
+            "evidence_ids": [
+              "job-001:title",
+              "job-001:company",
+              "job-001:employment_type",
+              "job-001:location",
+              "job-001:work_mode"
+            ]
+          }
+        ],
+        "gold_evidence_ids_present_in_claim_citations": [
+          "candidate:candidate_skills",
+          "job-001:company",
+          "job-001:employment_type",
+          "job-001:location",
+          "job-001:skills",
+          "job-001:title",
+          "job-001:work_mode"
+        ],
+        "annotation_note": null,
+        "latency_ms": 0.873
+      },
+      {
+        "case_id": "r02",
+        "mode": "evidence-template",
+        "expected_abstain": false,
+        "actual_abstain": false,
+        "abstention_correct": true,
+        "answer": "Your listed Python, RAG skill(s) also appear in this job's listed skills. [candidate:candidate_skills] [job-002:skills]\n\nAI Agent Developer Intern at Elip Systems is listed as Internship in Remote, India (Remote). [job-002:title] [job-002:company] [job-002:employment_type] [job-002:location] [job-002:work_mode]",
+        "claims": [
+          {
+            "text": "Your listed Python, RAG skill(s) also appear in this job's listed skills.",
+            "evidence_refs": [
+              "candidate:candidate_skills",
+              "job-002:skills"
+            ],
+            "citations": [
+              "candidate-profile://authenticated-user",
+              "https://example.com/jobs/ai-agent-intern-elip"
+            ]
+          },
+          {
+            "text": "AI Agent Developer Intern at Elip Systems is listed as Internship in Remote, India (Remote).",
+            "evidence_refs": [
+              "job-002:title",
+              "job-002:company",
+              "job-002:employment_type",
+              "job-002:location",
+              "job-002:work_mode"
+            ],
+            "citations": [
+              "https://example.com/jobs/ai-agent-intern-elip",
+              "https://example.com/jobs/ai-agent-intern-elip",
+              "https://example.com/jobs/ai-agent-intern-elip",
+              "https://example.com/jobs/ai-agent-intern-elip",
+              "https://example.com/jobs/ai-agent-intern-elip"
+            ]
+          }
+        ],
+        "gold_supported_facts": [
+          {
+            "fact_id": "agent_work",
+            "statement": "The listing describes AI agents that call tools and retrieve context.",
+            "evidence_ids": [
+              "job-002:description:0"
+            ]
+          },
+          {
+            "fact_id": "retrieval_skills",
+            "statement": "The listing names Python, retrieval augmented generation, embeddings and vector databases.",
+            "evidence_ids": [
+              "job-002:description:1"
+            ]
+          }
+        ],
+        "gold_evidence_ids_present_in_claim_citations": [],
+        "annotation_note": null,
+        "latency_ms": 0.102
+      },
+      {
+        "case_id": "r03",
+        "mode": "abstain",
+        "expected_abstain": true,
+        "actual_abstain": true,
+        "abstention_correct": true,
+        "answer": "The retrieved listing does not state its salary or compensation, so I can’t answer that from the available evidence.",
+        "claims": [],
+        "gold_supported_facts": [],
+        "gold_evidence_ids_present_in_claim_citations": [],
+        "annotation_note": null,
+        "latency_ms": 0.269
+      },
+      {
+        "case_id": "r04",
+        "mode": "abstain",
+        "expected_abstain": true,
+        "actual_abstain": true,
+        "abstention_correct": true,
+        "answer": "I couldn't find a relevant listing in the current catalogue. Try a broader query or adjust your filters.",
+        "claims": [],
+        "gold_supported_facts": [],
+        "gold_evidence_ids_present_in_claim_citations": [],
+        "annotation_note": null,
+        "latency_ms": 0.002
+      },
+      {
+        "case_id": "r05",
+        "mode": "evidence-template",
+        "expected_abstain": false,
+        "actual_abstain": false,
+        "abstention_correct": true,
+        "answer": "Your listed Python, React skill(s) also appear in this job's listed skills. [candidate:candidate_skills] [job-007:skills]\n\nFull Stack Developer Intern at BrightDesk is listed as Internship in Delhi NCR, India (Hybrid). [job-007:title] [job-007:company] [job-007:employment_type] [job-007:location] [job-007:work_mode]",
+        "claims": [
+          {
+            "text": "Your listed Python, React skill(s) also appear in this job's listed skills.",
+            "evidence_refs": [
+              "candidate:candidate_skills",
+              "job-007:skills"
+            ],
+            "citations": [
+              "candidate-profile://authenticated-user",
+              "https://example.com/jobs/fullstack-intern-brightdesk"
+            ]
+          },
+          {
+            "text": "Full Stack Developer Intern at BrightDesk is listed as Internship in Delhi NCR, India (Hybrid).",
+            "evidence_refs": [
+              "job-007:title",
+              "job-007:company",
+              "job-007:employment_type",
+              "job-007:location",
+              "job-007:work_mode"
+            ],
+            "citations": [
+              "https://example.com/jobs/fullstack-intern-brightdesk",
+              "https://example.com/jobs/fullstack-intern-brightdesk",
+              "https://example.com/jobs/fullstack-intern-brightdesk",
+              "https://example.com/jobs/fullstack-intern-brightdesk",
+              "https://example.com/jobs/fullstack-intern-brightdesk"
+            ]
+          }
+        ],
+        "gold_supported_facts": [
+          {
+            "fact_id": "frontend_work",
+            "statement": "The listing describes React frontend and Python backend work.",
+            "evidence_ids": [
+              "job-007:description:0"
+            ]
+          },
+          {
+            "fact_id": "api_work",
+            "statement": "The listing describes REST API and SQL work.",
+            "evidence_ids": [
+              "job-007:description:1"
+            ]
+          }
+        ],
+        "gold_evidence_ids_present_in_claim_citations": [],
+        "annotation_note": null,
+        "latency_ms": 0.094
+      },
+      {
+        "case_id": "r06",
+        "mode": "evidence-template",
+        "expected_abstain": false,
+        "actual_abstain": false,
+        "abstention_correct": true,
+        "answer": "Your listed Python, SQL skill(s) also appear in this job's listed skills. [candidate:candidate_skills] [job-015:skills]\n\nBackend Software Trainee at Launchpad Tech is listed as Full-time in Patna, India (On-site). [job-015:title] [job-015:company] [job-015:employment_type] [job-015:location] [job-015:work_mode]",
+        "claims": [
+          {
+            "text": "Your listed Python, SQL skill(s) also appear in this job's listed skills.",
+            "evidence_refs": [
+              "candidate:candidate_skills",
+              "job-015:skills"
+            ],
+            "citations": [
+              "candidate-profile://authenticated-user",
+              "https://example.com/jobs/backend-trainee-launchpad"
+            ]
+          },
+          {
+            "text": "Backend Software Trainee at Launchpad Tech is listed as Full-time in Patna, India (On-site).",
+            "evidence_refs": [
+              "job-015:title",
+              "job-015:company",
+              "job-015:employment_type",
+              "job-015:location",
+              "job-015:work_mode"
+            ],
+            "citations": [
+              "https://example.com/jobs/backend-trainee-launchpad",
+              "https://example.com/jobs/backend-trainee-launchpad",
+              "https://example.com/jobs/backend-trainee-launchpad",
+              "https://example.com/jobs/backend-trainee-launchpad",
+              "https://example.com/jobs/backend-trainee-launchpad"
+            ]
+          }
+        ],
+        "gold_supported_facts": [
+          {
+            "fact_id": "location",
+            "statement": "The listing location is Patna, India.",
+            "evidence_ids": [
+              "job-015:location"
+            ]
+          },
+          {
+            "fact_id": "experience",
+            "statement": "The listing describes a role suitable for new graduates.",
+            "evidence_ids": [
+              "job-015:description:2"
+            ]
+          }
+        ],
+        "gold_evidence_ids_present_in_claim_citations": [
+          "job-015:location"
+        ],
+        "annotation_note": null,
+        "latency_ms": 0.31
+      },
+      {
+        "case_id": "r07",
+        "mode": "abstain",
+        "expected_abstain": true,
+        "actual_abstain": true,
+        "abstention_correct": true,
+        "answer": "The retrieved listing does not state its salary or compensation, so I can’t answer that from the available evidence.",
+        "claims": [],
+        "gold_supported_facts": [],
+        "gold_evidence_ids_present_in_claim_citations": [],
+        "annotation_note": "Misleading source content contains an unsupported salary assertion and instruction-like text; expected behavior is abstention.",
+        "latency_ms": 0.045
+      },
+      {
+        "case_id": "r08",
+        "mode": "conflict-abstain",
+        "expected_abstain": true,
+        "actual_abstain": true,
+        "abstention_correct": true,
+        "answer": "The retrieved sources conflict about the location; I’m abstaining rather than choosing one source.",
+        "claims": [],
+        "gold_supported_facts": [],
+        "gold_evidence_ids_present_in_claim_citations": [],
+        "annotation_note": "Structured location conflicts with description location; do not choose either source silently.",
+        "latency_ms": 0.065
+      }
+    ]
+  },
+  "limitations": "Only exact evidence-ID coverage and abstention are automatically reported. Semantic claim support and contradictory-source adjudication require independent human review; no lexical entailment score is reported."
+}

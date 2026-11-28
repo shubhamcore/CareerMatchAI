@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+node_modules/
+dist/
+.pytest_cache/
+.ruff_cache/
+.npm-cache/
+.local-deps/
+.test-deps/
+.model-deps/
+.model-files/
+.hf-cache/
+.DS_Store

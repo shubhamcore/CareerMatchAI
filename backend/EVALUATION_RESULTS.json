@@ -1,0 +1,22 @@
+{
+  "status": "blocked_pending_independent_pooled_judgments",
+  "evaluation_date_utc": "2026-11-27",
+  "dataset_version": "synthetic-qrels-v2",
+  "dataset_type": "synthetic-manually-labelled-demo",
+  "query_count": 15,
+  "job_count": 15,
+  "closed_world": false,
+  "seed_judged_pairs": 113,
+  "possible_seed_pairs": 225,
+  "retrieval_judgment_pool": "data/retrieval_judgment_pool.json",
+  "pooled_pairs": 187,
+  "pooled_annotation_status": "pending_independent_human_judgments",
+  "retrieval_metrics": null,
+  "rag_semantic_support_metrics": null,
+  "reason": "Previous metrics treated unjudged pairs as non-relevant. They are preserved in EVALUATION_RESULTS_LEGACY_INVALIDATED.json for audit only and are not valid current results. The corrected evaluator refuses to emit retrieval metrics until all pooled pairs are independently graded.",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "reranker_enabled_for_pool_collection": true,
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+}

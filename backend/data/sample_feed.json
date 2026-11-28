@@ -1,0 +1,26 @@
+[
+  {
+    "id": "job-sample-python-backend",
+    "title": "Python Backend Intern",
+    "company": "Illustrative Software Studio",
+    "description": "Synthetic listing. Build FastAPI endpoints, write SQL queries and test API integrations.",
+    "location": "Bengaluru",
+    "work_mode": "Hybrid",
+    "employment_type": "Internship",
+    "experience": "Fresher",
+    "skills": ["Python", "FastAPI", "SQL"],
+    "source_url": "https://example.com/jobs/python-backend-intern"
+  },
+  {
+    "id": "job-sample-information-retrieval",
+    "title": "Search Engineering Intern",
+    "company": "Illustrative Search Studio",
+    "description": "Synthetic listing. Implement keyword search, embeddings and relevance evaluation for a document catalogue.",
+    "location": "Gurugram",
+    "work_mode": "On-site",
+    "employment_type": "Internship",
+    "experience": "Fresher",
+    "skills": ["Python", "Information Retrieval", "Embeddings"],
+    "source_url": "https://example.com/jobs/search-engineering-intern"
+  }
+]

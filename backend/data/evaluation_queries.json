@@ -1,0 +1,370 @@
+{
+  "dataset_version": "synthetic-qrels-v2",
+  "dataset_type": "synthetic-manually-labelled-demo",
+  "closed_world": false,
+  "queries": [
+    {
+      "query_id": "q01",
+      "query": "Python backend internship using FastAPI REST APIs",
+      "judgements": {
+        "job-001": 3,
+        "job-013": 3,
+        "job-009": 2,
+        "job-015": 2,
+        "job-002": 1,
+        "job-007": 1,
+        "job-005": 0,
+        "job-006": 0,
+        "job-010": 0
+      },
+      "unjudged_job_ids": [
+        "job-003",
+        "job-004",
+        "job-008",
+        "job-011",
+        "job-012",
+        "job-014"
+      ],
+      "judgment_coverage": 0.6
+    },
+    {
+      "query_id": "q02",
+      "query": "remote internship building AI agents with retrieval augmented generation",
+      "judgements": {
+        "job-002": 3,
+        "job-014": 3,
+        "job-006": 2,
+        "job-001": 1,
+        "job-009": 1,
+        "job-005": 0,
+        "job-010": 0,
+        "job-015": 0
+      },
+      "unjudged_job_ids": [
+        "job-003",
+        "job-004",
+        "job-007",
+        "job-008",
+        "job-011",
+        "job-012",
+        "job-013"
+      ],
+      "judgment_coverage": 0.5333333333333333
+    },
+    {
+      "query_id": "q03",
+      "query": "semantic search embeddings ranking and retrieval relevance",
+      "judgements": {
+        "job-012": 3,
+        "job-006": 3,
+        "job-002": 2,
+        "job-014": 2,
+        "job-003": 1,
+        "job-001": 0,
+        "job-007": 0,
+        "job-015": 0
+      },
+      "unjudged_job_ids": [
+        "job-004",
+        "job-005",
+        "job-008",
+        "job-009",
+        "job-010",
+        "job-011",
+        "job-013"
+      ],
+      "judgment_coverage": 0.5333333333333333
+    },
+    {
+      "query_id": "q04",
+      "query": "Python SQL data engineering internship and pipelines",
+      "judgements": {
+        "job-005": 3,
+        "job-010": 2,
+        "job-001": 1,
+        "job-003": 1,
+        "job-015": 2,
+        "job-006": 0,
+        "job-012": 0,
+        "job-014": 0
+      },
+      "unjudged_job_ids": [
+        "job-002",
+        "job-004",
+        "job-007",
+        "job-008",
+        "job-009",
+        "job-011",
+        "job-013"
+      ],
+      "judgment_coverage": 0.5333333333333333
+    },
+    {
+      "query_id": "q05",
+      "query": "React frontend role connecting APIs for a fresher",
+      "judgements": {
+        "job-007": 3,
+        "job-001": 1,
+        "job-013": 1,
+        "job-015": 1,
+        "job-002": 0,
+        "job-005": 0,
+        "job-006": 0,
+        "job-012": 0
+      },
+      "unjudged_job_ids": [
+        "job-003",
+        "job-004",
+        "job-008",
+        "job-009",
+        "job-010",
+        "job-011",
+        "job-014"
+      ],
+      "judgment_coverage": 0.5333333333333333
+    },
+    {
+      "query_id": "q06",
+      "query": "entry level Python backend job in Patna",
+      "judgements": {
+        "job-015": 3,
+        "job-001": 1,
+        "job-009": 1,
+        "job-013": 1,
+        "job-008": 0,
+        "job-010": 0,
+        "job-011": 0
+      },
+      "unjudged_job_ids": [
+        "job-002",
+        "job-003",
+        "job-004",
+        "job-005",
+        "job-006",
+        "job-007",
+        "job-012",
+        "job-014"
+      ],
+      "judgment_coverage": 0.4666666666666667
+    },
+    {
+      "query_id": "q07",
+      "query": "cloud automation internship with Docker AWS and Linux",
+      "judgements": {
+        "job-011": 3,
+        "job-009": 2,
+        "job-008": 2,
+        "job-001": 1,
+        "job-015": 1,
+        "job-006": 0,
+        "job-007": 0,
+        "job-012": 0
+      },
+      "unjudged_job_ids": [
+        "job-002",
+        "job-003",
+        "job-004",
+        "job-005",
+        "job-010",
+        "job-013",
+        "job-014"
+      ],
+      "judgment_coverage": 0.5333333333333333
+    },
+    {
+      "query_id": "q08",
+      "query": "NLP transformers PyTorch language model internship",
+      "judgements": {
+        "job-006": 3,
+        "job-002": 2,
+        "job-014": 1,
+        "job-012": 2,
+        "job-005": 0,
+        "job-007": 0,
+        "job-015": 0
+      },
+      "unjudged_job_ids": [
+        "job-001",
+        "job-003",
+        "job-004",
+        "job-008",
+        "job-009",
+        "job-010",
+        "job-011",
+        "job-013"
+      ],
+      "judgment_coverage": 0.4666666666666667
+    },
+    {
+      "query_id": "q09",
+      "query": "junior data scientist statistics pandas and machine learning",
+      "judgements": {
+        "job-010": 3,
+        "job-003": 2,
+        "job-005": 1,
+        "job-012": 0,
+        "job-001": 0,
+        "job-002": 0,
+        "job-009": 0
+      },
+      "unjudged_job_ids": [
+        "job-004",
+        "job-006",
+        "job-007",
+        "job-008",
+        "job-011",
+        "job-013",
+        "job-014",
+        "job-015"
+      ],
+      "judgment_coverage": 0.4666666666666667
+    },
+    {
+      "query_id": "q10",
+      "query": "backend service microservices PostgreSQL production platform engineer 1 to 3 years",
+      "judgements": {
+        "job-008": 3,
+        "job-004": 2,
+        "job-001": 1,
+        "job-013": 1,
+        "job-015": 1,
+        "job-007": 0,
+        "job-006": 0
+      },
+      "unjudged_job_ids": [
+        "job-002",
+        "job-003",
+        "job-005",
+        "job-009",
+        "job-010",
+        "job-011",
+        "job-012",
+        "job-014"
+      ],
+      "judgment_coverage": 0.4666666666666667
+    },
+    {
+      "query_id": "q11",
+      "query": "customer support conversational assistant grounded LLM answers evidence evaluation",
+      "judgements": {
+        "job-014": 3,
+        "job-002": 2,
+        "job-006": 1,
+        "job-012": 1,
+        "job-005": 0,
+        "job-007": 0,
+        "job-015": 0
+      },
+      "unjudged_job_ids": [
+        "job-001",
+        "job-003",
+        "job-004",
+        "job-008",
+        "job-009",
+        "job-010",
+        "job-011",
+        "job-013"
+      ],
+      "judgment_coverage": 0.4666666666666667
+    },
+    {
+      "query_id": "q12",
+      "query": "software trainee fresher SQL REST APIs Patna",
+      "judgements": {
+        "job-015": 3,
+        "job-001": 1,
+        "job-013": 1,
+        "job-009": 1,
+        "job-010": 0,
+        "job-011": 0,
+        "job-012": 0
+      },
+      "unjudged_job_ids": [
+        "job-002",
+        "job-003",
+        "job-004",
+        "job-005",
+        "job-006",
+        "job-007",
+        "job-008",
+        "job-014"
+      ],
+      "judgment_coverage": 0.4666666666666667
+    },
+    {
+      "query_id": "q13",
+      "query": "payments platform Python backend PostgreSQL CI CD",
+      "judgements": {
+        "job-008": 3,
+        "job-004": 2,
+        "job-001": 1,
+        "job-013": 1,
+        "job-015": 1,
+        "job-006": 0,
+        "job-007": 0
+      },
+      "unjudged_job_ids": [
+        "job-002",
+        "job-003",
+        "job-005",
+        "job-009",
+        "job-010",
+        "job-011",
+        "job-012",
+        "job-014"
+      ],
+      "judgment_coverage": 0.4666666666666667
+    },
+    {
+      "query_id": "q14",
+      "query": "search relevance internship evaluation Recall MRR nDCG",
+      "judgements": {
+        "job-012": 3,
+        "job-003": 2,
+        "job-006": 1,
+        "job-014": 1,
+        "job-005": 0,
+        "job-007": 0,
+        "job-015": 0
+      },
+      "unjudged_job_ids": [
+        "job-001",
+        "job-002",
+        "job-004",
+        "job-008",
+        "job-009",
+        "job-010",
+        "job-011",
+        "job-013"
+      ],
+      "judgment_coverage": 0.4666666666666667
+    },
+    {
+      "query_id": "q15",
+      "query": "remote backend API internship testing Docker developer tools",
+      "judgements": {
+        "job-009": 3,
+        "job-001": 2,
+        "job-013": 2,
+        "job-004": 1,
+        "job-002": 1,
+        "job-007": 0,
+        "job-010": 0,
+        "job-011": 0
+      },
+      "unjudged_job_ids": [
+        "job-003",
+        "job-005",
+        "job-006",
+        "job-008",
+        "job-012",
+        "job-014",
+        "job-015"
+      ],
+      "judgment_coverage": 0.5333333333333333
+    }
+  ],
+  "judgement_policy": "pooled_top_k_pending_manual_review",
+  "annotation_status": "incomplete_seed_qrels_not_for_metric_claims",
+  "limitations": "Seed relevance judgments are partial and not exhaustive. Unjudged pairs are unknown, never zero. Run build_judgment_pool.py and independently grade every pooled pair before metric evaluation."
+}
